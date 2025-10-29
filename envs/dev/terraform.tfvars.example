@@ -1,0 +1,49 @@
+# Example values for the dev environment
+# Copy to terraform.tfvars and customize. Do not commit terraform.tfvars.
+
+project_id  = "my-gcp-project-id"
+region      = "us-central1"
+zone        = "us-central1-a"
+environment = "dev"
+
+# Optional naming prefix. If empty, defaults to "${environment}-${project_id}".
+naming_prefix = "dev-ai"
+
+additional_labels = {
+  app         = "ai-template"
+  cost_center = "example"
+}
+
+# Network
+vpc_name               = "main"
+subnet_name            = "main"
+subnet_ip_cidr_range   = "10.10.0.0/24"
+firewall_allowed_sources = ["0.0.0.0/0"]
+
+# Storage
+# Leave gcs_bucket_name empty to auto-generate a name
+#gcs_bucket_name = ""
+gcs_location       = "US"
+gcs_force_destroy  = false
+
+# Example bucket IAM (use actual principals)
+# bucket_iam_members = [
+#   { role = "roles/storage.objectAdmin", member = "serviceAccount:your-sa@your-project.iam.gserviceaccount.com" }
+# ]
+
+# IAM
+service_account_id           = "ai-app-sa"
+service_account_display_name = "AI App Service Account"
+
+# Example project-level IAM (use actual principals)
+# project_iam_members = [
+#   { role = "roles/iam.serviceAccountTokenCreator", member = "user:you@example.com" }
+# ]
+
+# Secrets (use TF_VAR_ prefixed environment variables to provide values securely)
+# Example: export TF_VAR_secrets='{ "openai_api_key": "..." }'
+# Or set in terraform.tfvars (not recommended for real secrets)
+# Map key becomes the suffix of the secret ID: <naming_prefix>-<key>
+#secrets = {
+#  openai_api_key = "REPLACE_ME"
+#}
