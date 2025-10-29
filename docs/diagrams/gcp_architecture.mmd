@@ -1,0 +1,17 @@
+flowchart LR
+   subgraph Project[Google Cloud Project]
+      subgraph VPC[Custom VPC]
+         Subnet[Subnet - regional\nPrivate Google Access]
+         FWegress[Firewall Egress All]
+         FWssh[Firewall Ingress SSH - example]
+      end
+
+      GCS[(Artifacts Bucket\nVersioning + Lifecycle)]
+      SA[(Service Account)]
+      SM[(Secret Manager\nSecrets from var.secrets)]
+   end
+
+   Subnet --> FWegress
+   Subnet --> FWssh
+   SA --> GCS
+   SA --> SM

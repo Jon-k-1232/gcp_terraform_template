@@ -1,6 +1,6 @@
 # Terraform GCP Template (Multi-Environment, Terraform Cloud state)
 
-This is a reusable, interview-ready Terraform template for GCP. It’s organized by environment (e.g., `dev`, `prod`) and by concern (providers, variables, network, storage, IAM, secrets, outputs).
+This is a reusable Terraform template for GCP. It’s organized by environment (e.g., `dev`, `prod`) and by concern (providers, variables, network, storage, IAM, secrets, outputs).
 
 -  State is managed in Terraform Cloud (per environment folder).
 -  Secrets are handled via Secret Manager and sensitive variables (`TF_VAR_...`).
@@ -18,7 +18,7 @@ This is a reusable, interview-ready Terraform template for GCP. It’s organized
 
 ## Commenting and readability
 
-This template is intentionally commented so you can speak to the “why” in an interview:
+This template is intentionally commented so you can explain the “why” and rationale:
 
 -  Each `.tf` file begins with quick links to the official docs for that concern.
 -  Provider blocks and locals explain how project/region/zone and naming/labels are derived.
@@ -154,9 +154,9 @@ This stack lays down a minimal, production-leaning foundation you can extend qui
 flowchart LR
    subgraph Project[Google Cloud Project]
       subgraph VPC[Custom VPC]
-         Subnet[Subnet (regional)\nPrivate Google Access]
+         Subnet[Subnet - regional\nPrivate Google Access]
          FWegress[Firewall Egress All]
-         FWssh[Firewall Ingress SSH (example)]
+         FWssh[Firewall Ingress SSH - example]
       end
 
       GCS[(Artifacts Bucket\nVersioning + Lifecycle)]
@@ -168,6 +168,23 @@ flowchart LR
    Subnet --> FWssh
    SA --> GCS
    SA --> SM
+```
+
+Rendered image (optional)
+
+![GCP architecture baseline](docs/diagrams/gcp_architecture.png)
+
+How to export the diagram as PNG/SVG locally (optional):
+
+```bash
+# Install Mermaid CLI if needed
+npm install -g @mermaid-js/mermaid-cli
+
+# Export to PNG (from the repo root)
+mmdc -i docs/diagrams/gcp_architecture.mmd -o docs/diagrams/gcp_architecture.png
+
+# Or export to SVG
+mmdc -i docs/diagrams/gcp_architecture.mmd -o docs/diagrams/gcp_architecture.svg
 ```
 
 Notes:
